@@ -23,7 +23,7 @@ Open `js/config.js` and fill in:
 
 | Setting | What to put |
 |---|---|
-| `whatsapp` | The shop's WhatsApp number with country code, digits only — e.g. `919876543210` |
+| `whatsapp` | The shop's WhatsApp number with country code, digits only — currently `919984162742` |
 | `upiId` | The UPI id that receives money, e.g. `banarshitraders@okaxis`. Leave `''` to hide UPI |
 | `minOrder`, `deliveryFee`, `freeDeliveryAbove` | Your delivery rules in rupees |
 | `deliverySlots` | The time slots you actually deliver in |
