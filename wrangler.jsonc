@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "banarshi-store",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": ".",
+
+  // Optional: keep a 90 day copy of every order.
+  // Create the namespace, then uncomment these two lines with the returned id.
+  // "kv_namespaces": [
+  //   { "binding": "ORDERS", "id": "<your-kv-namespace-id>" }
+  // ],
+
+  "observability": {
+    "enabled": true
+  }
+}

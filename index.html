@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#1f6b3b">
+<title>Banarshi Traders — Grocery &amp; Fresh Vegetables</title>
+<meta name="description" content="Order groceries and fresh vegetables from Banarshi Traders. Home delivery, pay by UPI or cash on delivery.">
+<link rel="stylesheet" href="css/style.css?v=1.0.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ header ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">BT</div>
+      <div class="brand-text">
+        <strong id="storeName">Banarshi Traders</strong>
+        <span id="storeTagline">Grocery &amp; fresh vegetables</span>
+      </div>
+    </div>
+
+    <div class="search">
+      <span class="search-icon" aria-hidden="true">&#128269;</span>
+      <input id="searchInput" type="search" placeholder="Search aloo, atta, milk…" aria-label="Search products" autocomplete="off">
+      <button id="searchClear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+    </div>
+
+    <button id="cartButton" class="cart-button" type="button" aria-label="Open cart">
+      <span class="cart-icon" aria-hidden="true">&#128722;</span>
+      <span class="cart-label">Cart</span>
+      <span id="cartCount" class="cart-count" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ hero ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="hero-kicker">Fresh from the mandi, every morning</p>
+      <h1>Sabzi and grocery,<br>delivered to your door</h1>
+      <p class="hero-sub" id="heroSub">Free delivery on orders above &#8377;499</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">&#127814;&#129382;&#129472;&#127834;</div>
+  </section>
+
+  <!-- ============ category chips ============ -->
+  <nav id="categoryBar" class="category-bar" aria-label="Product categories"></nav>
+
+  <!-- ============ toolbar ============ -->
+  <div class="toolbar">
+    <p id="resultCount" class="result-count"></p>
+    <label class="sort-wrap">
+      <span class="visually-hidden">Sort by</span>
+      <select id="sortSelect">
+        <option value="popular">Sort: Popular</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name: A–Z</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- ============ products ============ -->
+  <section id="productGrid" class="product-grid" aria-live="polite"></section>
+
+  <p id="emptyState" class="empty-state" hidden>
+    <span aria-hidden="true">&#128269;</span>
+    Nothing matched that. Try “aloo”, “dal” or “milk”.
+  </p>
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <h2 class="footer-title">Banarshi Traders</h2>
+      <p>Grocery and fresh vegetables for <span id="footArea">Varanasi</span>.</p>
+      <p class="muted" id="footTimings">Open 7:00 am – 9:00 pm, all days</p>
+    </div>
+    <div>
+      <h3 class="footer-head">How it works</h3>
+      <ol class="footer-list">
+        <li>Add items to the cart</li>
+        <li>Fill your address at checkout</li>
+        <li>Send the order on WhatsApp</li>
+        <li>Pay by UPI or cash on delivery</li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="footer-head">Order value</h3>
+      <p class="muted">Minimum order <span id="footMin">&#8377;199</span></p>
+      <p class="muted">Delivery <span id="footFee">&#8377;30</span>, free above <span id="footFree">&#8377;499</span></p>
+    </div>
+  </div>
+  <p class="footer-legal">Prices change with the daily mandi rate. We confirm the final bill on WhatsApp before dispatch.</p>
+</footer>
+
+<!-- ============ sticky mobile cart bar ============ -->
+<div id="cartBar" class="cart-bar" hidden>
+  <div class="cart-bar-info">
+    <strong id="cartBarTotal">&#8377;0</strong>
+    <span id="cartBarItems">0 items</span>
+  </div>
+  <button id="cartBarButton" class="btn btn-primary" type="button">View cart</button>
+</div>
+
+<!-- ============ cart drawer ============ -->
+<div id="drawerBackdrop" class="backdrop" hidden></div>
+<aside id="cartDrawer" class="drawer" aria-label="Your cart" aria-hidden="true">
+  <header class="drawer-head">
+    <h2>Your cart</h2>
+    <button id="drawerClose" class="icon-btn" type="button" aria-label="Close cart">&times;</button>
+  </header>
+
+  <div id="cartLines" class="cart-lines"></div>
+
+  <div id="cartEmpty" class="cart-empty" hidden>
+    <span aria-hidden="true">&#128722;</span>
+    <p>Your cart is empty.</p>
+    <button class="btn btn-ghost" type="button" data-close-drawer>Start shopping</button>
+  </div>
+
+  <footer id="cartFoot" class="drawer-foot" hidden>
+    <dl class="totals">
+      <div><dt>Item total</dt><dd id="sumItems">&#8377;0</dd></div>
+      <div><dt>Delivery</dt><dd id="sumDelivery">&#8377;0</dd></div>
+      <div class="totals-grand"><dt>To pay</dt><dd id="sumTotal">&#8377;0</dd></div>
+    </dl>
+    <p id="freeDeliveryNote" class="note"></p>
+    <button id="checkoutButton" class="btn btn-primary btn-block" type="button">Proceed to checkout</button>
+  </footer>
+</aside>
+
+<!-- ============ checkout ============ -->
+<div id="checkoutBackdrop" class="backdrop" hidden></div>
+<section id="checkoutPanel" class="checkout" aria-label="Checkout" aria-hidden="true">
+  <header class="drawer-head">
+    <h2>Checkout</h2>
+    <button id="checkoutClose" class="icon-btn" type="button" aria-label="Close checkout">&times;</button>
+  </header>
+
+  <form id="checkoutForm" class="checkout-form" novalidate>
+    <div class="field">
+      <label for="custName">Name</label>
+      <input id="custName" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+      <p class="field-error" data-error-for="custName"></p>
+    </div>
+
+    <div class="field">
+      <label for="custPhone">Mobile number</label>
+      <input id="custPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 digit mobile" required>
+      <p class="field-error" data-error-for="custPhone"></p>
+    </div>
+
+    <div class="field">
+      <label for="custAddress">Delivery address</label>
+      <textarea id="custAddress" name="address" rows="2" autocomplete="street-address" placeholder="House / flat, street, landmark" required></textarea>
+      <p class="field-error" data-error-for="custAddress"></p>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="custArea">Area / pincode</label>
+        <input id="custArea" name="area" type="text" inputmode="numeric" maxlength="6" placeholder="221001" required>
+        <p class="field-error" data-error-for="custArea"></p>
+      </div>
+      <div class="field">
+        <label for="custSlot">Delivery slot</label>
+        <select id="custSlot" name="slot"></select>
+      </div>
+    </div>
+
+    <fieldset class="field">
+      <legend>Payment</legend>
+      <div id="payOptions" class="pay-options"></div>
+    </fieldset>
+
+    <div class="field">
+      <label for="custNote">Note for the shop (optional)</label>
+      <input id="custNote" name="note" type="text" placeholder="e.g. ripe bananas, ring the bell twice">
+    </div>
+
+    <p id="checkoutNotice" class="notice" hidden></p>
+
+    <dl class="totals">
+      <div><dt>Item total</dt><dd id="coItems">&#8377;0</dd></div>
+      <div><dt>Delivery</dt><dd id="coDelivery">&#8377;0</dd></div>
+      <div class="totals-grand"><dt>To pay</dt><dd id="coTotal">&#8377;0</dd></div>
+    </dl>
+
+    <button id="placeOrderButton" class="btn btn-primary btn-block" type="submit">Place order</button>
+    <p class="fineprint">Your order opens in WhatsApp so you and the shop both keep a copy.</p>
+  </form>
+
+  <!-- order confirmation -->
+  <div id="orderSuccess" class="order-success" hidden>
+    <div class="tick" aria-hidden="true">&#10003;</div>
+    <h3>Order sent</h3>
+    <p id="successLine">We have your order and will confirm on WhatsApp.</p>
+    <p class="order-id">Order <strong id="successOrderId">—</strong></p>
+    <div class="success-actions">
+      <a id="upiPayLink" class="btn btn-primary" href="#" hidden>Pay by UPI</a>
+      <button id="copyOrderButton" class="btn btn-ghost" type="button">Copy order</button>
+      <button id="newOrderButton" class="btn btn-ghost" type="button">Keep shopping</button>
+    </div>
+    <pre id="successSummary" class="summary-preview"></pre>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/config.js?v=1.0.0"></script>
+<script src="js/products.js?v=1.0.0"></script>
+<script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>
